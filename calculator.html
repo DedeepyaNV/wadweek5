@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JavaScript Calculator</title>
+</head>
+<body>
+
+<h3>JavaScript Calculator</h3>
+
+<input type="number" id="num1" placeholder="Enter number">
+
+<select id="operator">
+    <option value="+">+</option>
+    <option value="-">-</option>
+    <option value="*">*</option>
+    <option value="/">/</option>
+</select>
+
+<input type="number" id="num2" placeholder="Enter number">
+
+<button onclick="calculate()">Calculate</button>
+
+<p id="result"></p>
+
+<script>
+function calculate() {
+    let a = parseFloat(document.getElementById("num1").value);
+    let b = parseFloat(document.getElementById("num2").value);
+    let op = document.getElementById("operator").value;
+    let res;
+
+    if (op === "+") res = a + b;
+    else if (op === "-") res = a - b;
+    else if (op === "*") res = a * b;
+    else if (op === "/") res = b !== 0 ? a / b : "Cannot divide by zero";
+
+    document.getElementById("result").innerText = "Result: " + res;
+}
+</script>
+
+</body>
+</html>
